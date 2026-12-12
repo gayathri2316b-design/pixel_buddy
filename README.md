@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Pixel Buddy
 
 Interactive retro pixel-art pet project featuring both:
@@ -65,3 +66,7 @@ pixel_buddy/
   ```powershell
   npm run check
   ```
+=======
+# pixel_buddy
+A cute pixel-art virtual pet game built with HTML, CSS and JavaScript.
+>>>>>>> 683238fa6b1bf389d2126ce9a8aa09415568f10b
