@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mochi — Pixel Cat Buddy</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1>Mochi <span class="subtitle">Pixel Cat Buddy</span></h1>
+      </div>
+      <div class="top-actions">
+        <button id="btn-theme" class="pixel-btn small" type="button" title="Toggle Day/Night Room">
+          <span id="theme-label">Day</span>
+        </button>
+        <button id="btn-sound" class="pixel-btn small active" type="button" title="Toggle Cute Sound Effects">
+          <span id="sound-label">SFX: ON</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="status-strip" aria-label="Buddy Mood and Energy">
+      <div class="stat-pill">
+        <span class="stat-label">Mood</span>
+        <div class="stat-bar"><div id="bar-mood" class="stat-fill mood" style="width: 85%"></div></div>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Hunger</span>
+        <div class="stat-bar"><div id="bar-hunger" class="stat-fill hunger" style="width: 80%"></div></div>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Energy</span>
+        <div class="stat-bar"><div id="bar-energy" class="stat-fill energy" style="width: 90%"></div></div>
+      </div>
+    </section>
+
+    <section id="room" class="room day" aria-label="Pixel Cat Stage">
+      <div id="speech-bubble" class="speech-bubble" role="status" aria-live="polite"></div>
+      <canvas id="buddy-canvas" width="520" height="300"></canvas>
+      <div class="room-hint">Click to pet &bull; Drag to pick up &bull; Double-click to nap</div>
+    </section>
+
+    <section class="controls-panel" aria-label="Care Actions">
+      <div class="action-row">
+        <button id="btn-pet" class="pixel-btn primary" type="button">Pet</button>
+        <button id="btn-feed" class="pixel-btn" type="button">Feed Fish</button>
+        <button id="btn-play" class="pixel-btn" type="button">Play Jump</button>
+        <button id="btn-sleep" class="pixel-btn" type="button">Sleep</button>
+      </div>
+
+      <div class="customize-row">
+        <div class="custom-group">
+          <span class="group-label">Coat:</span>
+          <div id="coat-buttons" class="chip-group"></div>
+        </div>
+        <div class="custom-group">
+          <span class="group-label">Accessory:</span>
+          <div id="acc-buttons" class="chip-group"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./sprites.js"></script>
+  <script src="./sound.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

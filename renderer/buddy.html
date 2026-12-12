@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pixel Buddy</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 260px;
+      height: 260px;
+      overflow: hidden;
+      background: transparent;
+      font-family: "Consolas", "Courier New", monospace;
+    }
+
+    #stage {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      background: transparent;
+    }
+
+    #canvas {
+      position: absolute;
+      inset: 0;
+      width: 260px;
+      height: 260px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      pointer-events: none;
+    }
+
+    #speech {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 220px;
+      padding: 6px 10px;
+      background: #fffdf7;
+      color: #231f2e;
+      border: 2px solid #231f2e;
+      box-shadow: 3px 3px 0 #231f2e;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.14s ease;
+    }
+
+    #speech.visible {
+      opacity: 1;
+    }
+
+    #speech.arrow-down::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -7px;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 7px solid #231f2e;
+    }
+
+    #speech.arrow-up::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -7px;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-bottom: 7px solid #231f2e;
+    }
+
+    #toolbar {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 4px;
+      padding: 3px 5px;
+      background: rgba(24, 24, 37, 0.92);
+      border: 2px solid #cba6f7;
+      border-radius: 6px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.14s ease;
+    }
+
+    #toolbar.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .tool-btn {
+      width: 24px;
+      height: 22px;
+      border: 1px solid #45475a;
+      border-radius: 4px;
+      background: #313244;
+      color: #cdd6f4;
+      font-size: 12px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .tool-btn:hover {
+      background: #45475a;
+      border-color: #cba6f7;
+      color: #ffffff;
+    }
+
+    #hitbox {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 96px;
+      cursor: grab;
+    }
+
+    #hitbox.dragging {
+      cursor: grabbing;
+    }
+
+    #nametag {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 2px 7px;
+      background: rgba(24, 24, 37, 0.85);
+      color: #f5e0dc;
+      border: 1px solid #6c7086;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.14s ease;
+    }
+
+    #nametag.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="canvas" width="260" height="260"></canvas>
+    <div id="nametag"></div>
+    <div id="speech"></div>
+    <div id="toolbar">
+      <button class="tool-btn" id="btn-pet" title="Pet">&#9829;</button>
+      <button class="tool-btn" id="btn-sleep" title="Sleep / Wake">&#9790;</button>
+      <button class="tool-btn" id="btn-customize" title="Customize Buddy">&#9881;</button>
+    </div>
+    <div id="hitbox"></div>
+  </div>
+
+  <script src="../src/sprites.js"></script>
+  <script src="../src/buddyEngine.js"></script>
+  <script src="./sound.js"></script>
+  <script src="./buddy.js"></script>
+</body>
+</html>
